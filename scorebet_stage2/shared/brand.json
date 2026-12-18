@@ -1,0 +1,13 @@
+{
+  "brand": "SCOREBET",
+  "tagline": "YOUR GAME. YOUR MOMENT.",
+  "colors": {
+    "background": "#071D14",
+    "panel": "#102D20",
+    "panelSecondary": "#183C29",
+    "lime": "#C7F52B",
+    "white": "#F7FFF9",
+    "muted": "#A8C3B2"
+  },
+  "mode": "prototype"
+}
