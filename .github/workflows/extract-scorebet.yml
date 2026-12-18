@@ -3,7 +3,7 @@ name: Extract SCOREBET source folders
 on:
   push:
     paths:
-      - ".github/workflows/extract-scorebet.yml"
+      - "SCOREBET_EXTRACT_SOURCE.trigger"
 
 permissions:
   contents: write
@@ -12,8 +12,7 @@ jobs:
   extract-source:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
       - name: Extract Stage 4 source folders
         run: |
           python - <<'PY'
@@ -28,18 +27,13 @@ jobs:
                   if not any(n.startswith(folder) for n in names):
                       raise SystemExit(f"Required source folder missing: {folder}")
               z.extractall(".")
-          for folder in ("scorebet_foundation", "scorebet_stage2"):
-              if not Path(folder).is_dir():
-                  raise SystemExit(f"Extraction failed: {folder}")
           PY
       - name: Commit extracted source
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scorebet_foundation scorebet_stage2
-          if git diff --cached --quiet; then
-            echo "Source folders already up to date."
-          else
+          if ! git diff --cached --quiet; then
             git commit -m "Add SCOREBET website and backend source folders"
             git push
           fi
