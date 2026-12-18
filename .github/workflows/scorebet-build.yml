@@ -1,0 +1,45 @@
+name: SCOREBET build checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scorebet_stage2/website/**"
+      - "scorebet_foundation/api/**"
+      - ".github/workflows/scorebet-build.yml"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  website-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scorebet_stage2/website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scorebet_stage2/website/package.json
+      - run: npm install
+      - run: npm run build
+
+  api-typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scorebet_foundation/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scorebet_foundation/api/package.json
+      - run: npm install
+      - run: npm run typecheck
